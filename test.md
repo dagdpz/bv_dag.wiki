@@ -7,23 +7,23 @@ Analysis pipeline for monkey fMRI data, using DICOM
 
 MATLAB 64 bit
 
-NeuroElf_v09c
+NeuroElf\_v09c
 
 BrainVoyager 2.4
 
-D:/Sources/MATLAB/bv_umg/
+D:/Sources/MATLAB/bv\_umg/
 
-ne_pipeline/ Main pipeline processing step functions
+ne\_pipeline/ Main pipeline processing step functions
 
-monkeypsych_mat2prt/ Location for user-specified functions for
+monkeypsych\_mat2prt/ Location for user-specified functions for
 transforming behavioral mat files to prt.
 
-ne_prt2avg/ Location for user-specified scripts (not functions!) for
-creating avg. See prt2avg /ne_prt2avg_generic.m
+ne\_prt2avg/ Location for user-specified scripts (not functions!) for
+creating avg. See prt2avg /ne\_prt2avg\_generic.m
 
 \_4NeuroElf/ Library of various NeuroElf-based functions
 
-ne_era ERA related functions
+ne\_era ERA related functions
 
 roi
 
@@ -32,100 +32,100 @@ Analysis pipeline part 1: preprocessing, fMRI quality assessment, generating des
 
 Open MATLAB run function
 
-ne_pl_process_one_session_3TUMG_part1(session_path, dicom_folder,
-series_order, anat, subj, session_settings_id, proc_steps_array,
-varargin)
+ne\_pl\_process\_one\_session\_3TUMG\_part1(session\_path,
+dicom\_folder, series\_order, anat, subj, session\_settings\_id,
+proc\_steps\_array, varargin)
 
-> session_path specifies the path where all data of the particular
-> session is stored, e.g. \'Z:\\MRI\\Curius\\20140204\', this folder
-> should contain the "ani" or "dicom" folder with all DICOMs (zipped or
+> session\_path specifies the path where all data of the particular
+> session is stored, e.g. 'Z:\\MRI\\Curius\\20140204', this folder
+> should contain the â€œaniâ€ or â€œdicomâ€ folder with all DICOMs (zipped or
 > unzipped) and all relevant behavioral data (mat files or txt files)
 >
-> dicom_folder specifies the name of the folder that contains all
-> DICOMs. For UMG data that is the "ani" number, e.g. \'ani_0708\', for
-> DPZ data that is simply "dicom".
+> dicom\_folder specifies the name of the folder that contains all
+> DICOMs. For UMG data that is the â€œaniâ€ number, e.g. 'ani\_0708', for
+> DPZ data that is simply â€œdicomâ€.
 >
-> series_order specifies order of reco numbers/dicom series of the EPI
+> series\_order specifies order of reco numbers/dicom series of the EPI
 > runs that you want to process, e.g. \[7 8 9 12 13\]
 
 anat specifies the reco number/dicom series of the in-plane anatomical
 scan, e.g. 10
 
-subj:first two letters of subject, e.g. Curius 'CU'
+subj:first two letters of subject, e.g. Curius â€˜CUâ€™
 
-> session_settings_id specifies settings for the dataset that the
-> particular sessions belongs to (see ne_pl_session_settings), e.g.
-> \'Curius_microstim_20131129-now\', relevant settings for this part of
+> session\_settings\_id specifies settings for the dataset that the
+> particular sessions belongs to (see ne\_pl\_session\_settings), e.g.
+> 'Curius\_microstim\_20131129-now', relevant settings for this part of
 > the analysis: settings.fmr, settings.prt, and settings.sdm (except PPI
 > settings)
 >
-> proc_steps_array specifies the processing steps that you want to
-> execute. Set {'all'} if you want to execute all steps or set any
-> combination of the following steps: {'create_fmr', 'create_prt',
-> 'preprocess_fmr', 'create_sdm', 'add_MC_sdm', 'run_QA',
-> 'add_outliers_sdm', 'set_confound_preds'}
+> proc\_steps\_array specifies the processing steps that you want to
+> execute. Set {â€˜allâ€™} if you want to execute all steps or set any
+> combination of the following steps: {â€˜create\_fmrâ€™, â€˜create\_prtâ€™,
+> â€˜preprocess\_fmrâ€™, â€˜create\_sdmâ€™, â€˜add\_MC\_sdmâ€™, â€˜run\_QAâ€™,
+> â€˜add\_outliers\_sdmâ€™, â€˜set\_confound\_predsâ€™}
 
 varargin: variable inputs
 
-> \'behpattern\': pattern/extension of behavioral data files, default
-> '\*.mat', alternatively '\*\_timing.txt'
+> 'behpattern': pattern/extension of behavioral data files, default
+> â€˜\*.matâ€™, alternatively â€˜\*\_timing.txtâ€™
 >
-> \'PRTpattern\': pattern/extension of PRT files that should be used for
+> 'PRTpattern': pattern/extension of PRT files that should be used for
 > creating SMDs
 >
-> \'MCparams\': specifies how MC parameters are added to the
-> single-study design matrix (SDM), default 'MCparams' (raw parameters),
-> alternatively 'MCzparams' (z-transformed)
+> 'MCparams': specifies how MC parameters are added to the single-study
+> design matrix (SDM), default â€˜MCparamsâ€™ (raw parameters),
+> alternatively â€˜MCzparamsâ€™ (z-transformed)
 >
-> \'fConfPred\': number of first confound predictor for optional
+> 'fConfPred': number of first confound predictor for optional
 > replacement of this number in SDM files with SDMpattern (see below)
 >
-> \'SDMpattern\': pattern/extension of SDM files where number of first
+> 'SDMpattern': pattern/extension of SDM files where number of first
 > confound predictor should be set
 
-Example:\
-ne_pl_process_one_session_3TUMG_part1(\'Z:\\MRI\\Curius\\20140204\',
-\'ani_0708\',...
+Example:  
+ne\_pl\_process\_one\_session\_3TUMG\_part1('Z:\\MRI\\Curius\\20140204',
+'ani\_0708',â€¦
 
-\[7 8 9 12 13\], 10,\'CU\', \'Curius_microstim_20131129-now\',
-{\'all\'});
+\[7 8 9 12 13\], 10,'CU', 'Curius\_microstim\_20131129-now', {'all'});
 
 Note: Default parameters of varargin can be found in the code in defpar
 (first column = input argument, last column = default)
 
 Processing steps:
 
--   'create_fmr' creates an FMR project for each EPI run
+-   â€˜create\_fmrâ€™ creates an FMR project for each EPI run
 
--   'create_prt' creates a PRT for each EPI run using the function
-    specified in settings.prt.beh2prt_function_handle (see
-    ne_pl_session_settings)
+-   â€˜create\_prtâ€™ creates a PRT for each EPI run using the function
+    specified in settings.prt.beh2prt\_function\_handle (see
+    ne\_pl\_session\_settings)
 
--   'preprocess_fmr' runs preprocessing using parameters specified in
-    settings.fmr_create, settings.fmr_slicetiming, settings.fmr_realign,
-    and settings.fmr_filter (see ne_pl_session_settings)
+-   â€˜preprocess\_fmrâ€™ runs preprocessing using parameters specified in
+    settings.fmr\_create, settings.fmr\_slicetiming,
+    settings.fmr\_realign, and settings.fmr\_filter (see
+    ne\_pl\_session\_settings)
 
--   'create_sdm': creates an SDM for each EPI run using parameters
+-   â€˜create\_sdmâ€™: creates an SDM for each EPI run using parameters
     specified in settings.sdm
 
-(except PPI settings, see ne_pl_session_settings)
+(except PPI settings, see ne\_pl\_session\_settings)
 
--   'add_MC_sdm': adds either raw motion correction parameters (default)
-    or z transformed motion correction parameters (set \'MCparams\' to
-    \'MCzparams\') to each run's SDM, in any case both raw and z
-    transformed MC parameters will be saved automatically
+-   â€˜add\_MC\_sdmâ€™: adds either raw motion correction parameters
+    (default) or z transformed motion correction parameters (set
+    'MCparams' to 'MCzparams') to each runâ€™s SDM, in any case both raw
+    and z transformed MC parameters will be saved automatically
 
--   'run_QA': runs fMRI quality assessment including detection of
+-   â€˜run\_QAâ€™: runs fMRI quality assessment including detection of
     outlier volumes and saving them as a mat file
 
--   'add_outliers_sdm': adds outlier volumes detected in quality
+-   â€˜add\_outliers\_sdmâ€™: adds outlier volumes detected in quality
     assessment as confound predictors to SDMs created in steps
-    'create_sdm' and 'add_MC_sdm'
+    â€˜create\_sdmâ€™ and â€˜add\_MC\_sdmâ€™
 
--   'set_confound_preds': changes the number of the first confound
-    predictor in SDMs with the file name pattern \'SDMpattern\'
+-   â€˜set\_confound\_predsâ€™: changes the number of the first confound
+    predictor in SDMs with the file name pattern 'SDMpattern'
 
-2.  Manual coregistration using BrainVoyager
+1.  Manual coregistration using BrainVoyager
     ========================================
 
     1.  Creating VMR (anatomical 3D data set)
@@ -135,138 +135,134 @@ Processing steps:
 
 -   Project type: VMR
 
--   Describe data: Select First Source File... select first slice of
-    in-plane anatomical scan (first .dcm file in "anat" folder) enter
-    correct number of slices (is not automatically detected) Click "GO"
+-   Describe data: Select First Source Fileâ€¦ select first slice of
+    in-plane anatomical scan (first .dcm file in â€œanatâ€ folder) enter
+    correct number of slices (is not automatically detected) Click â€œGOâ€
 
-![](media/image1.png){width="3.3854166666666665in"
-height="4.197916666666667in"}
+<img src="media/image1.png" style="width:3.38542in;height:4.19792in" />
 
 -   Contrast And Brightness: do *not* save 16 bit file (not needed)
-    Click "OK" save file in "anat" folder:
-    *FirstTwoLettersOfMonkey_Session*.vmr (e.g. CU_20131122.vmr)
+    Click â€œOKâ€ save file in â€œanatâ€ folder:
+    *FirstTwoLettersOfMonkey\_Session*.vmr (e.g. CU\_20131122.vmr)
 
-![](media/image2.png){width="6.021527777777778in" height="3.59375in"}
+<img src="media/image2.png" style="width:6.02153in;height:3.59375in" />
 
 -   Iso-voxel data: yes Target voxel size: 0.5 mm X 0.5 mm X 0.5 mm
-    click "OK" Save file: *FirstTwoLettersOfMonkey_Session*\_ISO.vmr
-    (e.g. CU_20131122_ISO.vmr)
+    click â€œOKâ€ Save file: *FirstTwoLettersOfMonkey\_Session*\_ISO.vmr
+    (e.g. CU\_20131122\_ISO.vmr)
 
-![](media/image3.png){width="2.7472222222222222in"
-height="3.0729166666666665in"}
+<img src="media/image3.png" style="width:2.74722in;height:3.07292in" />
 
 -   Transform to standard sagittal orientation: yes save file:
-    *FirstTwoLettersOfMonkey_Session*\_ISO_SAG.vmr (e.g.
-    CU_20131122_ISO_SAG.vmr)
+    *FirstTwoLettersOfMonkey\_Session*\_ISO\_SAG.vmr (e.g.
+    CU\_20131122\_ISO\_SAG.vmr)
 
--   3D Volume Tools Full Dialog Spatial Transf To Sag... continue: yes
-    X: +90 save file (overwrite previously saved file):
-    *FirstTwoLettersOfMonkey_Session*\_ISO_SAG.vmr (e.g.
-    CU_20131122_ISO_SAG.vmr)
+-   3D Volume Tools Full Dialog Spatial Transf To Sagâ€¦ continue: yes X:
+    +90 save file (overwrite previously saved file):
+    *FirstTwoLettersOfMonkey\_Session*\_ISO\_SAG.vmr (e.g.
+    CU\_20131122\_ISO\_SAG.vmr)
 
-![](media/image4.png){width="3.945271216097988in"
-height="4.788218503937008in"}
+<img src="media/image4.png" style="width:3.94527in;height:4.78822in" />
 
 Coregistration: in-plane anatomical scan to high-resolution anatomical scan (VMR VMR)
 -------------------------------------------------------------------------------------
 
 -   Open high-resolution T1-weighted anatomical scan from separate
     scanning session
-    (*FirstTwoLettersOfMonkey_SeparateSession*\_ACPC.vmr) File VMR
-    Properties... change Voxel resolution to X: 1, Y: 1, Z: 1 File Save
-    as... save VMR as
-    *FirstTwoLettersOfMonkey_SeparateSession*\_ACPC_1mm.vmr (Note: you
+    (*FirstTwoLettersOfMonkey\_SeparateSession*\_ACPC.vmr) File VMR
+    Propertiesâ€¦ change Voxel resolution to X: 1, Y: 1, Z: 1 File Save
+    asâ€¦ save VMR as
+    *FirstTwoLettersOfMonkey\_SeparateSession*\_ACPC\_1mm.vmr (Note: you
     only need to do this step once. You can use this high-resolution
     T1-weighted anatomical image with voxel resolution 1x1x1 in the VMR
     header for all future alignments.)
 
-![](media/image5.png){width="3.621738845144357in" height="5.15625in"}
+<img src="media/image5.png" style="width:3.62174in;height:5.15625in" />
 
 -   If not open, open in-plane iso-voxel VMR:
-    *FirstTwoLettersOfMonkey_Session*\_ISO_SAG.vmr
+    *FirstTwoLettersOfMonkey\_Session*\_ISO\_SAG.vmr
 
 -   3D Volume Tools Full Dialog Coregistration VMR-VMR Coregistration:
-    Select VMR...\
+    Select VMRâ€¦  
     choose previously created high-resolution anatomical scan from
     separate scanning session that has voxel resolution 1x1x1 in the
     header of VMR properties
-    (*FirstTwoLettersOfMonkey_SeparateSession*\_ACPC_1mm.vmr)
+    (*FirstTwoLettersOfMonkey\_SeparateSession*\_ACPC\_1mm.vmr)
 
--   3D Volume Tools Full Dialog Spatial Transf click "Show secondary
-    VMR"
+-   3D Volume Tools Full Dialog Spatial Transf click â€œShow secondary
+    VMRâ€
 
--   3D Volume Tools Full Dialog Coregistration click "Show transformed"
-    Align...\
+-   3D Volume Tools Full Dialog Coregistration click â€œShow transformedâ€
+    Alignâ€¦  
     correct alignment manually: Coregistration Translation and Rotation
     (x, y, z)
 
--   3D Volume Tools Full Dialog Spatial Transf Save TRF... (e.g.
-    CU_20140213_ISO_SAG-TO-CU_20130627_ACPC_1mm.trf) Transform .VMR...
-    filename: *FirstTwoLettersOfMonkey_Session\_*ACPC.vmr
+-   3D Volume Tools Full Dialog Spatial Transf Save TRFâ€¦ (e.g.
+    CU\_20140213\_ISO\_SAG-TO-CU\_20130627\_ACPC\_1mm.trf) Transform
+    .VMRâ€¦ filename: *FirstTwoLettersOfMonkey\_Session\_*ACPC.vmr
 
--   File VMR Properties... Space: Native Save file
+-   File VMR Propertiesâ€¦ Space: Native Save file
 
-![](media/image6.png){width="4.021738845144357in" height="5.78125in"}
+<img src="media/image6.png" style="width:4.02174in;height:5.78125in" />
 
 -   Note: In order to minimize variability between alignments across
     sessions you can also do the manual alignment of one in-plane
     anatomical image to the high-resolution T1-weighted anatomical image
     only once and change the VMR header of the now well-aligned in-plane
     anatomical image to voxel resolution 1x1x1. Then save this VMR as
-    *FirstTwoLettersOfMonkey_Session\_*ACPC_1mm.vmr (similar to the
+    *FirstTwoLettersOfMonkey\_Session\_*ACPC\_1mm.vmr (similar to the
     high-resolution T1-weighted anatomical image, see the very first
     step of this section) and align in-plane anatomical images of future
     sessions to this one well-aligned in-plane anatomical image with
     voxel resolution 1x1x1 in the VMR header using the automatic
     alignment (3D Volume Tools Coregistration VMR-VMR coregistration
-    Align... Go)
+    Alignâ€¦ Go)
 
-![](media/image7.png){width="4.291036745406824in"
-height="5.354166666666667in"}
+<img src="media/image7.png" style="width:4.29104in;height:5.35417in" />
 
 Coregistration: functional image to in-plane anatomical scan (FMR VMR)
 ----------------------------------------------------------------------
 
 -   If not open, open in-plane anatomical scan aligned with
     high-resolution anatomical scan:
-    *FirstTwoLettersOfMonkey_Session*\_ACPC.vmr (anat folder)
+    *FirstTwoLettersOfMonkey\_Session*\_ACPC.vmr (anat folder)
 
 -   3D Volume Tools Full Dialog Coregistration FMR-VMR Coregistration:
-    Select FMR... select preprocessed fmr file from first run (e.g.
-    run01 CU_20131122_run01_SCCAI2_3DMCTS_SD3DSS2.00mm_THPGLMF2c.fmr)
+    Select FMRâ€¦ select preprocessed fmr file from first run (e.g. run01
+    CU\_20131122\_run01\_SCCAI2\_3DMCTS\_SD3DSS2.00mm\_THPGLMF2c.fmr)
 
--   FMRVMR: Align... Run IA (initial alignment) Scale FOV: 128 X 128 X
-    128 (original number divided by 2 because of using 0.5mm iso-voxels)
+-   FMRVMR: Alignâ€¦ Run IA (initial alignment) Scale FOV: 128 X 128 X 128
+    (original number divided by 2 because of using 0.5mm iso-voxels)
     align manually (do *not* use any rotations because both images were
     acquired in-plane)
 
--   3D Volume Tools Full Dialog Spatial Transf Save TRF... save to
-    run01: use filename of IA but put FA
+-   3D Volume Tools Full Dialog Spatial Transf Save TRFâ€¦ save to run01:
+    use filename of IA but put FA
 
 Create volume time courses (VTCs)
 =================================
 
 -   Open MATLAB run function
 
-ne_pl_create_vtcs_bv(pathname,isjavascript,anat_special,fmr_pattern,IsHuman,InTal)
+ne\_pl\_create\_vtcs\_bv(pathname,isjavascript,anat\_special,fmr\_pattern,IsHuman,InTal)
 
 > pathname specifies the path where all data of the particular session
-> is stored, e.g. \'Z:\\MRI\\Curius\\20140204\'
+> is stored, e.g. 'Z:\\MRI\\Curius\\20140204'
 >
 > isjavascript specifies whether the BVQX version that is used supports
 > use of javascript in a logical manner (1 = yes, 0 = no), set to 1 for
 > BVQX versions from 2.X
 >
-> anat_special is specified if a particular high-resolution anatomical
+> anat\_special is specified if a particular high-resolution anatomical
 > scan should be used, e.g.
-> \'Z:\\MRI\\Curius\\CU_20130627_ACPC_1mm.vmr\' (default :
-> '\*\_ACPC.vmr'). If left empty, the function will use the VMR file
-> with the ending "ACPC.vmr" in the session's "anat" folder. Any VMR
+> 'Z:\\MRI\\Curius\\CU\_20130627\_ACPC\_1mm.vmr' (default :
+> â€˜\*\_ACPC.vmrâ€™). If left empty, the function will use the VMR file
+> with the ending â€œACPC.vmrâ€ in the sessionâ€™s â€œanatâ€ folder. Any VMR
 > file used here must have a voxel size of 1mm x 1mm x 1mm in the header
 > (see below)
 >
-> fmr_pattern specifies the common name of the FMRs used to create the
-> VTCs, e.g. \'\*\_tf.fmr\'
+> fmr\_pattern specifies the common name of the FMRs used to create the
+> VTCs, e.g. '\*\_tf.fmr'
 >
 > IsHuman specifies whether dataset contains human data in a logical
 > manner (1 = yes, 0 = no), default: 0
@@ -276,140 +272,140 @@ ne_pl_create_vtcs_bv(pathname,isjavascript,anat_special,fmr_pattern,IsHuman,InTa
 >
 > Example:
 >
-> ne_pl_create_vtcs_bv(\'Z:\\MRI\\Curius\\20140204\',1,\'Z:\\MRI\\Curius\\CU_20130627_ACPC_1mm.vmr\',\'\*\_tf.fmr\')
+> ne\_pl\_create\_vtcs\_bv('Z:\\MRI\\Curius\\20140204',1,'Z:\\MRI\\Curius\\CU\_20130627\_ACPC\_1mm.vmr','\*\_tf.fmr')
 
 -   if you want to create VTCs for multiple sessions, run function in a
     batch manner, e.g.
 
-> ne_pl_create_vtcs_bv(\'Z:\\MRI\\Curius\\20140204\',1,\'Z:\\MRI\\Curius\\CU_20130627_ACPC_1mm.vmr\',\'\*\_tf.fmr\')
+> ne\_pl\_create\_vtcs\_bv('Z:\\MRI\\Curius\\20140204',1,'Z:\\MRI\\Curius\\CU\_20130627\_ACPC\_1mm.vmr','\*\_tf.fmr')
 >
-> ne_pl_create_vtcs_bv(\'Z:\\MRI\\Curius\\20140213\',1,\'Z:\\MRI\\Curius\\CU_20130627_ACPC_1mm.vmr\',\'\*\_tf.fmr\')
+> ne\_pl\_create\_vtcs\_bv('Z:\\MRI\\Curius\\20140213',1,'Z:\\MRI\\Curius\\CU\_20130627\_ACPC\_1mm.vmr','\*\_tf.fmr')
 
 -   Open BVQX Scripts Edit and run scripts Load script:
     \_\_SimianCreateVTCmultisession.js Copy complete MATLAB output from
-    "// SET SESSION-SPECIFIC PARAMETERS" to "// END SET SESSION-SPECIFIC
-    PARAMETERS" and paste to BVQX script Save script Run script
+    â€œ// SET SESSION-SPECIFIC PARAMETERSâ€ to â€œ// END SET SESSION-SPECIFIC
+    PARAMETERSâ€ and paste to BVQX script Save script Run script
 
-![](media/image8.png){width="5.5in" height="3.915224190726159in"}
+<img src="media/image8.png" style="width:5.5in;height:3.91522in" />
 
 -   Change the voxel size in the header of the high-resolution
-    anatomical image file:\
+    anatomical image file:  
     Open high-resolution anatomical image file in BV File VMR
-    Properties... Change Voxel resolution to 1/1/1 Close VMR Properties
+    Propertiesâ€¦ Change Voxel resolution to 1/1/1 Close VMR Properties
     window Save VMR file
 
-![](media/image9.png){width="4.686701662292213in" height="4.125in"}
+<img src="media/image9.png" style="width:4.6867in;height:4.125in" />
 
 Analysis pipeline part 2: VTC filtering and creating a multi-study design matrix (MDM), an event-related average (AVG), and a General Linear Model (GLM) for *each single session*
 ==================================================================================================================================================================================
 
 Open MATLAB run function
 
-ne_pl_process_one_session_3TUMG_part2(session_path, subj,
-session_settings_id, proc_steps_array, varargin)
+ne\_pl\_process\_one\_session\_3TUMG\_part2(session\_path, subj,
+session\_settings\_id, proc\_steps\_array, varargin)
 
-> session_path specifies the path where all data of the particular
-> session is stored, e.g. \'Z:\\MRI\\Curius\\20140204\'
+> session\_path specifies the path where all data of the particular
+> session is stored, e.g. 'Z:\\MRI\\Curius\\20140204'
 
-subj:first two letters of subject, e.g. Curius 'CU'
+subj:first two letters of subject, e.g. Curius â€˜CUâ€™
 
-> session_settings_id specifies settings for the dataset that the
-> particular sessions belongs to (see ne_pl_session_settings), e.g.
-> \'Curius_microstim_20131129-now\'
+> session\_settings\_id specifies settings for the dataset that the
+> particular sessions belongs to (see ne\_pl\_session\_settings), e.g.
+> 'Curius\_microstim\_20131129-now'
 >
-> proc_steps_array specifies the processing steps that you want to
-> execute. Set {'all'} if you want to execute all steps (except PPI) or
-> set any combination of the following steps: {'create_vtc',
-> 'filter_vtc', 'create_ppi_sdms', 'create_mdm', 'create_avg',
-> 'exclude_outliers_avg', 'create_glm'}
+> proc\_steps\_array specifies the processing steps that you want to
+> execute. Set {â€˜allâ€™} if you want to execute all steps (except PPI) or
+> set any combination of the following steps: {â€˜create\_vtcâ€™,
+> â€˜filter\_vtcâ€™, â€˜create\_ppi\_sdmsâ€™, â€˜create\_mdmâ€™, â€˜create\_avgâ€™,
+> â€˜exclude\_outliers\_avgâ€™, â€˜create\_glmâ€™}
 
 varargin: variable inputs
 
-> \'vmr_pattern\' : pattern/extension of VMR file (anatomical image)
+> 'vmr\_pattern' : pattern/extension of VMR file (anatomical image) used
+> to create VTCs
+>
+> 'fmr\_pattern' : pattern/extension of FMR files (functional images)
 > used to create VTCs
 >
-> \'fmr_pattern\' : pattern/extension of FMR files (functional images)
-> used to create VTCs
+> 'vtc\_pattern' : pattern/extension of VTC files used to create AVG and
+> MDM
 >
-> \'vtc_pattern\' : pattern/extension of VTC files used to create AVG
-> and MDM
+> 'sdm\_pattern' : pattern/extension of SDM files used to create MDM
 >
-> \'sdm_pattern\' : pattern/extension of SDM files used to create MDM
+> 'prt\_pattern' : pattern/extension of PRT files used to create AVG
 >
-> \'prt_pattern\' : pattern/extension of PRT files used to create AVG
+> 'prt2avg\_script' script you want to use for creating the AVG file,
+> default â€˜ne\_prt2avg\_genericâ€™, see
+> Dropbox\\DAG\\Sources\\bv\_umg\\ne\_prt2avg for alternative options
 >
-> \'prt2avg_script\' script you want to use for creating the AVG file,
-> default 'ne_prt2avg_generic', see
-> Dropbox\\DAG\\Sources\\bv_umg\\ne_prt2avg for alternative options
+> 'mdm\_prefix' : prefix of the generated MDM fileâ€™s name
 >
-> \'mdm_prefix\' : prefix of the generated MDM file's name
+> 'mdm\_pattern' : pattern/extension of MDM file used to compute GLM
 >
-> \'mdm_pattern\' : pattern/extension of MDM file used to compute GLM
->
-> \'MCparams\': only relevant for PPI analysis (see chapter 5.)
+> 'MCparams': only relevant for PPI analysis (see chapter 5.)
 
 Example:
 
-ne_pl_process_one_session_3TUMG_part2(\'D:\\MRI\\Curius\\20140917_test2\',
-\'CU\',... \'Curius_microstim_20131129-now\',{\'filter_vtc\',
-\'create_mdm\', \'create_avg\', \'create_glm\'},...
+ne\_pl\_process\_one\_session\_3TUMG\_part2('D:\\MRI\\Curius\\20140917\_test2',
+'CU',â€¦ 'Curius\_microstim\_20131129-now',{'filter\_vtc', 'create\_mdm',
+'create\_avg', 'create\_glm'},â€¦
 
-\'sdm_pattern\', \'\*task\*MCparams.sdm\',...
+'sdm\_pattern', '\*task\*MCparams.sdm',â€¦
 
-\'prt2avg_script\',\'ne_prt2avg_fixation_memory_microstim\');
+'prt2avg\_script','ne\_prt2avg\_fixation\_memory\_microstim');
 
 Note: Default parameters of varargin can be found in the code in defpar
 (first column = input argument, last column = default)
 
 Processing steps:
 
--   'create_vtc' creates VTCs for each EPI run (does not work for monkey
-    data!)
+-   â€˜create\_vtcâ€™ creates VTCs for each EPI run (does not work for
+    monkey data!)
 
--   'filter_vtc' filters each VTC using parameters specified in
-    settings.vtc_filter (see ne_pl_session_settings)
+-   â€˜filter\_vtcâ€™ filters each VTC using parameters specified in
+    settings.vtc\_filter (see ne\_pl\_session\_settings)
 
--   'create_ppi_sdms': only relevant for PPI analysis (see chapter 5.)
+-   â€˜create\_ppi\_sdmsâ€™: only relevant for PPI analysis (see chapter 5.)
 
--   'create_mdm': creates an MDM containing a list of VTCs of type
-    \'vtc_pattern\' and a list of SDMs of type \'sdm_pattern\', the
-    generated MDM file name will carry \'mdm_prefix\'
+-   â€˜create\_mdmâ€™: creates an MDM containing a list of VTCs of type
+    'vtc\_pattern' and a list of SDMs of type 'sdm\_pattern', the
+    generated MDM file name will carry 'mdm\_prefix'
 
--   'create_avg': creates an AVG file based on VTCs of type
-    \'vtc_pattern\' and PRTs of type \'prt_pattern\' using the script
-    specified as \'prt2avg_script\'
+-   â€˜create\_avgâ€™: creates an AVG file based on VTCs of type
+    'vtc\_pattern' and PRTs of type 'prt\_pattern' using the script
+    specified as 'prt2avg\_script'
 
--   'exclude_outliers_avg': excludes outlier volumes detected in fMRI
+-   â€˜exclude\_outliers\_avgâ€™: excludes outlier volumes detected in fMRI
     quality assessment of analysis pipeline part 1 from AVG
 
--   'create_glm': computes the GLM based on the parameters specified in
-    settings.mdm (see ne_pl_session_settings)
+-   â€˜create\_glmâ€™: computes the GLM based on the parameters specified in
+    settings.mdm (see ne\_pl\_session\_settings)
 
 Manual computation of GLM using BVQX:
 
 Open high-resolution anatomical scan Analysis General Linear Model:
-Multi Study ... Load MDM... Select MDM file for particular session
-Options... Enable mask Select individual mask for your monkey
-optionally: rename created GLM file
+Multi Study â€¦ Load MDMâ€¦ Select MDM file for particular session Optionsâ€¦
+Enable mask Select individual mask for your monkey optionally: rename
+created GLM file
 
-![](media/image10.png){width="6.767951662292213in" height="2.71875in"}
+<img src="media/image10.png" style="width:6.76795in;height:2.71875in" />
 
 Psychophysiological interaction analysis (PPI)
 ==============================================
 
 Open MATLAB run function
 
-ne_pl_process_one_session_3TUMG_part2(session_path, subj,
-session_settings_id, proc_steps_array, varargin)
+ne\_pl\_process\_one\_session\_3TUMG\_part2(session\_path, subj,
+session\_settings\_id, proc\_steps\_array, varargin)
 
-> session_path specifies the path where all data of the particular
-> session is stored, e.g. \'Z:\\MRI\\Curius\\20140204\'
+> session\_path specifies the path where all data of the particular
+> session is stored, e.g. 'Z:\\MRI\\Curius\\20140204'
 >
-> subj:first two letters of subject, e.g. Curius 'CU'
+> subj:first two letters of subject, e.g. Curius â€˜CUâ€™
 >
-> session_settings_id specifies settings for the dataset that the
-> particular sessions belongs to (see ne_pl_session_settings), e.g.
-> \'Curius_microstim_20131129-now\' relevant settings for PPI:
+> session\_settings\_id specifies settings for the dataset that the
+> particular sessions belongs to (see ne\_pl\_session\_settings), e.g.
+> 'Curius\_microstim\_20131129-now' relevant settings for PPI:
 
 -   settings.sdm.ppicond: cell array of task conditions/contrasts to
     interact region-of-interest time course with; if left empty or not
@@ -422,81 +418,80 @@ session_settings_id, proc_steps_array, varargin)
 -   settings.sdm.ppivoiidx: index of volume of interest in VOI object
     (important if VOI object contains more than one VOI)
 
-> proc_steps_array : relevant steps for PPI are {'create_ppi_sdms',
-> 'create_mdm', 'create_glm'}
+> proc\_steps\_array : relevant steps for PPI are {â€˜create\_ppi\_sdmsâ€™,
+> â€˜create\_mdmâ€™, â€˜create\_glmâ€™}
 
 varargin: relevant variable inputs for PPI
 
-> \'vtc_pattern\' : pattern/extension of VTC files where
+> 'vtc\_pattern' : pattern/extension of VTC files where
 > region-of-interest time course will be extracted from
 >
-> \'sdm_pattern\' : pattern/extension of PPI SDM files used to create
-> PPI MDM (important if there are other SDMs in session_path)
+> 'sdm\_pattern' : pattern/extension of PPI SDM files used to create PPI
+> MDM (important if there are other SDMs in session\_path)
 >
-> \'prt_pattern\' : pattern/extension of PRT files used to create PPI
+> 'prt\_pattern' : pattern/extension of PRT files used to create PPI
 > SDMs
 >
-> \'mdm_prefix\' : prefix of the generated PPI MDM file's name
+> 'mdm\_prefix' : prefix of the generated PPI MDM fileâ€™s name
 >
-> \'MCparams\': specifies how MC parameters are added to the PPI SDMs,
-> default 'MCparams' (raw parameters), alternatively 'MCzparams'
+> 'MCparams': specifies how MC parameters are added to the PPI SDMs,
+> default â€˜MCparamsâ€™ (raw parameters), alternatively â€˜MCzparamsâ€™
 > (z-transformed)
 
 Processing steps:
 
--   'create_ppi_sdms':
+-   â€˜create\_ppi\_sdmsâ€™:
 
     -   extracts and z transforms VOI time course (VOI time course comes
-        from VTCs of type \'vtc_pattern\')
+        from VTCs of type 'vtc\_pattern')
 
     -   adds z transformed VOI time course and interactions between each
         task condition specified in settings.sdm.ppicond and VOI time
         course as regressors to each SDM (task conditions come from PRTs
-        of type \'prt_pattern\')
+        of type 'prt\_pattern')
 
-    -   saves PPI SDMs that carry 'task_ppi' and the VOI name in the
+    -   saves PPI SDMs that carry â€˜task\_ppiâ€™ and the VOI name in the
         file name
 
-    -   adds MC parameters specified in \'MCparams\' to PPI SDMs and
-        saves resulting PPI SDMs
+    -   adds MC parameters specified in 'MCparams' to PPI SDMs and saves
+        resulting PPI SDMs
 
--   'create_mdm': creates an MDM containing a list of VTCs of type
-    \'vtc_pattern\' and a list of SDMs of type \'sdm_pattern\'(should
+-   â€˜create\_mdmâ€™: creates an MDM containing a list of VTCs of type
+    'vtc\_pattern' and a list of SDMs of type 'sdm\_pattern'(should
     correspond to PPI SDM file names), the generated PPI MDM file name
-    will carry \'mdm_prefix\'
+    will carry 'mdm\_prefix'
 
--   'create_glm': computes the PPI GLM based on the parameters specified
-    in settings.mdm (see ne_pl_session_settings), the resulting GLM file
-    name will carry '\_ppi' and the VOI name
+-   â€˜create\_glmâ€™: computes the PPI GLM based on the parameters
+    specified in settings.mdm (see ne\_pl\_session\_settings), the
+    resulting GLM file name will carry â€˜\_ppiâ€™ and the VOI name
 
 Note: Currently, the deconvolution of the VOI time course is not
 implemented!
 
 Example:
 
-settings.sdm.ppicond = {\'fixation\',\'fixation microstim\', \'memory
-right\',\'memory right microstim\', \'memory left\', \'memory left
-microstim\'}
+settings.sdm.ppicond = {'fixation','fixation microstim', 'memory
+right','memory right microstim', 'memory left', 'memory left microstim'}
 
 settings.sdm.ppivoi =
-\'D:\\MRI\\Curius\\combined\\microstim_20140409-20140528_5\_3_100uA\\microstim_20140122-20140226_5\_3_250uA_nobaseline_TAL_SfN2014.voi\';
+'D:\\MRI\\Curius\\combined\\microstim\_20140409-20140528\_5\_3\_100uA\\microstim\_20140122-20140226\_5\_3\_250uA\_nobaseline\_TAL\_SfN2014.voi';
 
 settings.sdm.ppivoiidx = 1; % right dorsal pulvinar
 
-ne_pl_process_one_session_3TUMG_part2(\'D:\\MRI\\Curius\\20140226_ppi\',
-\'CU\',
+ne\_pl\_process\_one\_session\_3TUMG\_part2('D:\\MRI\\Curius\\20140226\_ppi',
+'CU',
 
-\'Curius_microstim_20131129-now\',...
+'Curius\_microstim\_20131129-now',â€¦
 
-{\'create_ppi_sdms\', \'create_mdm\', \'create_glm\'},...
+{'create\_ppi\_sdms', 'create\_mdm', 'create\_glm'},â€¦
 
-\'vtc_pattern\', \'\*\_3-3-3.vtc\',...
+'vtc\_pattern', '\*\_3-3-3.vtc',â€¦
 
-\'sdm_pattern\' \'\*\_task_ppi\*\_MC\*.sdm\',...
+'sdm\_pattern' '\*\_task\_ppi\*\_MC\*.sdm',â€¦
 
-\'mdm_prefix\', \'ppi_session\_\');
+'mdm\_prefix', 'ppi\_session\_');
 
-6.  Create multi-study design matrix (MDM), event-related average (AVG), and General Linear Model (GLM) of *multiple sessions*
+1.  Create multi-study design matrix (MDM), event-related average (AVG), and General Linear Model (GLM) of *multiple sessions*
     ==========================================================================================================================
 
     1.  Create multi-study design matrix (MDM) of multiple sessions
@@ -504,139 +499,138 @@ ne_pl_process_one_session_3TUMG_part2(\'D:\\MRI\\Curius\\20140226_ppi\',
 
 Open MATLAB run function:
 
-ne_pl_create_mdm_multisession(basedir,session_list,mdm_path,mdm_name,
+ne\_pl\_create\_mdm\_multisession(basedir,session\_list,mdm\_path,mdm\_name,
 
 varargin)
 
 > basedir: specifies path where data of all sessions that you want to
-> combine are stored, e.g. 'D:\\MRI\\Curius'
+> combine are stored, e.g. â€˜D:\\MRI\\Curiusâ€™
 >
-> session_list: list of sessions that you want to combine, e.g.
-> {'20140122' '20140124' '20140129'}
+> session\_list: list of sessions that you want to combine, e.g.
+> {â€˜20140122â€™ â€˜20140124â€™ â€˜20140129â€™}
 >
-> mdm_path: path where resulting combined MDM file is stored, e.g.
-> 'D:\\MRI\\Curius\\combined\\microstim_20140122-20140129'
+> mdm\_path: path where resulting combined MDM file is stored, e.g.
+> â€˜D:\\MRI\\Curius\\combined\\microstim\_20140122-20140129â€™
 >
-> mdm_name: name of resulting combined MDM file, e.g.
-> 'CU_20140122-20140129_combined'
+> mdm\_name: name of resulting combined MDM file, e.g.
+> â€˜CU\_20140122-20140129\_combinedâ€™
 >
 > varargin: variable inputs
 >
-> \'vtc_pattern\' : pattern/extension of VTC files, default '\*.vtc',
+> 'vtc\_pattern' : pattern/extension of VTC files, default â€˜\*.vtcâ€™,
 > alternatively any other pattern of file naming
 >
-> \'sdm_pattern\' : pattern/extension of SDM files, default
-> '\*task\_\*\_\*.sdm', alternatively any other pattern of file naming
+> 'sdm\_pattern' : pattern/extension of SDM files, default
+> â€˜\*task\_\*\_\*.sdmâ€™, alternatively any other pattern of file naming
 
-Example:\
-ne_pl_create_mdm_multisession(\'D:\\MRI\\Curius\',...
+Example:  
+ne\_pl\_create\_mdm\_multisession('D:\\MRI\\Curius',â€¦
 
-> {\'20140122\' \'20140124\' \'20140129\'},...
+> {'20140122' '20140124' '20140129'},â€¦
 >
-> \'D:\\MRI\\Curius\\combined\\microstim_20140122-20140129\',
-> \'combined\')
+> 'D:\\MRI\\Curius\\combined\\microstim\_20140122-20140129', 'combined')
 
 Create event-related average (AVG) of multiple sessions
 -------------------------------------------------------
 
 Open MATLAB run function:
 
-ne_pl_create_avg_multisession(basedir,session_list,avg_path,avg_add_name,prt2avg_script,varargin)
+ne\_pl\_create\_avg\_multisession(basedir,session\_list,avg\_path,avg\_add\_name,prt2avg\_script,varargin)
 
 > basedir specifies path where data of all sessions that you want to
-> combine are stored, e.g. 'D:\\MRI\\Curius'
+> combine are stored, e.g. â€˜D:\\MRI\\Curiusâ€™
 >
-> session_list: list of sessions that you want to combine, e.g.
-> {'20140122' '20140124' '20140129'}
+> session\_list: list of sessions that you want to combine, e.g.
+> {â€˜20140122â€™ â€˜20140124â€™ â€˜20140129â€™}
 >
-> avg_path: path where resulting combined AVG file is stored, e.g.
-> 'D:\\MRI\\Curius\\combined\\microstim_20140122-20140129'
+> avg\_path: path where resulting combined AVG file is stored, e.g.
+> â€˜D:\\MRI\\Curius\\combined\\microstim\_20140122-20140129â€™
 >
-> avg_add_name: custom string that is added to AVG filename as prefix,
+> avg\_add\_name: custom string that is added to AVG filename as prefix,
 > current filename is name of the script used to create AVG (e.g.
-> 'ne_prt2avg_fixation_memory_microstim', see specific prt2avg_script),
-> default '*empty*'
+> â€˜ne\_prt2avg\_fixation\_memory\_microstimâ€™, see specific
+> prt2avg\_script), default â€˜*empty*â€™
 >
-> \'prt2avg_script\' specifies which script you want to use for creating
-> the AVG file, default 'ne_prt2avg_generic', see
-> Dropbox\\DAG\\Sources\\bv_umg\\ne_prt2avg for alternative options
+> 'prt2avg\_script' specifies which script you want to use for creating
+> the AVG file, default â€˜ne\_prt2avg\_genericâ€™, see
+> Dropbox\\DAG\\Sources\\bv\_umg\\ne\_prt2avg for alternative options
 
 varargin: variable inputs
 
-> \'vtc_pattern\' : pattern/extension of VTC files, default '\*.vtc',
+> 'vtc\_pattern' : pattern/extension of VTC files, default â€˜\*.vtcâ€™,
 > alternatively any other pattern of file naming
 >
-> \'prt_pattern\' : pattern/extension of PRT files, default '\*.prt',
+> 'prt\_pattern' : pattern/extension of PRT files, default â€˜\*.prtâ€™,
 > alternatively any other pattern of file naming
 
 Example:
 
-ne_pl_create_avg_multisession(\'D:\\MRI\\Curius\',...
+ne\_pl\_create\_avg\_multisession('D:\\MRI\\Curius',â€¦
 
-> {\'20140122\' \'20140124\' \'20140129\'},...
+> {'20140122' '20140124' '20140129'},â€¦
 >
-> \'D:\\MRI\\Curius\\combined\\microstim_20140122-20140129\',...
+> 'D:\\MRI\\Curius\\combined\\microstim\_20140122-20140129',â€¦
 >
-> \'combined\_\',...
+> 'combined\_',â€¦
 >
-> \'ne_prt2avg_fixation_memory_microstim\');
+> 'ne\_prt2avg\_fixation\_memory\_microstim');
 
 Create General Linear Model (GLM) of multiple sessions
 ------------------------------------------------------
 
 Open MATLAB run function:
 
-ne_pl_createMultiStudyGLM(glm_path, glm_name, session_settings_id,
-mdm_file)
+ne\_pl\_createMultiStudyGLM(glm\_path, glm\_name, session\_settings\_id,
+mdm\_file)
 
-> glm_path specifies path where GLM file should be saved, e.g.
-> \'D:\\MRI\\Curius\\combined\\microstim_rest_20140409-20140521_5\_3_100uA\'
+> glm\_path specifies path where GLM file should be saved, e.g.
+> 'D:\\MRI\\Curius\\combined\\microstim\_rest\_20140409-20140521\_5\_3\_100uA'
 
-glm_name specifies the basis name of the resulting GLM file, e.g.
+glm\_name specifies the basis name of the resulting GLM file, e.g.
 
-> 'combined_spkern_3-3-3'. Note that certain characters representing
+> â€˜combined\_spkern\_3-3-3â€™. Note that certain characters representing
 > certain settings are added to this basis file name automatically.
 >
-> session_settings_id specifies settings for the dataset (see
-> ne_pl_session_settings), e.g. \'Curius_microstim_20131129-now\'
+> session\_settings\_id specifies settings for the dataset (see
+> ne\_pl\_session\_settings), e.g. 'Curius\_microstim\_20131129-now'
 >
-> mdm_file specifies the path where the dataset's MDM file is stored,
+> mdm\_file specifies the path where the datasetâ€™s MDM file is stored,
 > e.g.
-> 'D:\\MRI\\Curius\\combined\\microstim_rest_20140409-20140521_5\_3_100uA\\combined_spkern_3-3-3.mdm'
+> â€˜D:\\MRI\\Curius\\combined\\microstim\_rest\_20140409-20140521\_5\_3\_100uA\\combined\_spkern\_3-3-3.mdmâ€™
 
 Example:
 
-ne_pl_createMultiStudyGLM(\'D:\\MRI\\Curius\\combined\\microstim_20140409-
+ne\_pl\_createMultiStudyGLM('D:\\MRI\\Curius\\combined\\microstim\_20140409-
 
-20140528_5\_3_100uA\',...
+20140528\_5\_3\_100uA',â€¦
 
-> \'combined_spkern_3-3-3\',...
+> 'combined\_spkern\_3-3-3',â€¦
 >
-> \'Curius_microstim_20131129-now\',...
+> 'Curius\_microstim\_20131129-now',â€¦
 >
-> \'D:\\MRI\\Curius\\combined\\microstim_20140409-20140528_5\_3_100uA\\combined_spkern_3-3-3.mdm\')
+> 'D:\\MRI\\Curius\\combined\\microstim\_20140409-20140528\_5\_3\_100uA\\combined\_spkern\_3-3-3.mdm')
 
 Manual GLM computation using BVQX:
 
-![](media/image11.png){width="5.4375in"
-height="2.8027777777777776in"}Open high-resolution anatomical scan
-Analysis General Linear Model: Multi Study ... Load MDM... Select MDM
-file for combination of session Options... Enable mask Select individual
-mask for your monkey optionally: rename GLM file that will be created
-Click 'GO' (note that creating the GLM may take some time)
+<img src="media/image11.png" style="width:5.4375in;height:2.80278in" />Open
+high-resolution anatomical scan Analysis General Linear Model: Multi
+Study â€¦ Load MDMâ€¦ Select MDM file for combination of session Optionsâ€¦
+Enable mask Select individual mask for your monkey optionally: rename
+GLM file that will be created Click â€˜GOâ€™ (note that creating the GLM may
+take some time)
 
-7.  Select ROIs and export time course data
+1.  Select ROIs and export time course data
     =======================================
 
     1.  BrainVoyager
         ------------
 
 -   Open BVQX Open high-resolution anatomical scan Analysis Overlay
-    General Linear Model... Load .GLM... select GLM created in step 5/6
+    General Linear Modelâ€¦ Load .GLMâ€¦ select GLM created in step 5/6
 
--   Set contrasts by clicking on predictor numbers Click 'OK'
+-   Set contrasts by clicking on predictor numbers Click â€˜OKâ€™
 
-![](media/image12.png){width="4.785416666666666in" height="3.46875in"}
+<img src="media/image12.png" style="width:4.78542in;height:3.46875in" />
 
 -   3D Volume Tools Full Dialog Coregistration Mode: Single VMR (to
     display anatomical with and without GLM)
@@ -645,29 +639,29 @@ Click 'GO' (note that creating the GLM may take some time)
     selected VOIs, e.g. range of 7 limits the size of a selected VOI to
     7 voxels X 7 voxels X 7 voxels)
 
--   Analysis Region-of-Interest analysis... to open Volume-Of-Interest
+-   Analysis Region-of-Interest analysisâ€¦ to open Volume-Of-Interest
     Analysis window
 
 -   Select ROI with cursor right click Show ROI Time Course right click
-    on time course to show menu Define VOI...
+    on time course to show menu Define VOIâ€¦
 
 -   Define all VOIs and save VOI file
 
-![](media/image13.png){width="6.5in" height="5.145138888888889in"}
+<img src="media/image13.png" style="width:6.5in;height:5.14514in" />
 
 -   Select ROI from VOI list right click Show ROI Time Course click on
-    time course to show options menu Event-related averaging: Browse...
-    Select AVG file created in step 5/6\
+    time course to show options menu Event-related averaging: Browseâ€¦
+    Select AVG file created in step 5/6  
     check Enable
 
-![](media/image14.png){width="5.614583333333333in"
-height="4.743055555555555in"}
+<img src="media/image14.png" style="width:5.61458in;height:4.74306in" />
 
--   Right click on Event-Related Averaging Plot Show Options dialog...
-    Plot Options: Save Data... Save time course as .dat file:
-    *FirstTwoLettersOfMonkey_area_hemisphere.*dat (e.g. CU_LIPd_r.dat)
+-   Right click on Event-Related Averaging Plot Show Options dialogâ€¦
+    Plot Options: Save Dataâ€¦ Save time course as .dat file:
+    *FirstTwoLettersOfMonkey\_area\_hemisphere.*dat (e.g.
+    CU\_LIPd\_r.dat)
 
-![](media/image15.png){width="6.5in" height="2.4756944444444446in"}
+<img src="media/image15.png" style="width:6.5in;height:2.47569in" />
 
 NeuroElf
 --------
@@ -676,36 +670,37 @@ NeuroElf
 
 -   Open MATLAB run function
 
-\[era\] = ne_era_mdm(voipath,avgpath,mdmpath,era_settings_id,varargin)
+\[era\] =
+ne\_era\_mdm(voipath,avgpath,mdmpath,era\_settings\_id,varargin)
 
 > voipath specifies path where VOI file containing VOI definitions
 > coming from BVQX is stored
 >
-> avgpath specifies path where dataset's AVG file is stored
+> avgpath specifies path where datasetâ€™s AVG file is stored
 >
-> mdmpath specifies the path where the dataset's MDM file is stored
+> mdmpath specifies the path where the datasetâ€™s MDM file is stored
 >
-> era_settings_id refers to the case used in ne_era_settings.m that
+> era\_settings\_id refers to the case used in ne\_era\_settings.m that
 > contains specific settings for a particular dataset
 >
 > varargin: variable inputs
 >
-> \'ra_bins_sec\': vector with data points of time course (in seconds,
-> according to the event-related average's time axis) that you want to
+> 'ra\_bins\_sec': vector with data points of time course (in seconds,
+> according to the event-related averageâ€™s time axis) that you want to
 > average across to get mean response amplitudes. Will be overwritten by
-> settings.ra_bins_sec as specified in ne_era_settings
+> settings.ra\_bins\_sec as specified in ne\_era\_settings
 >
-> \'tc_interpolate\': resulting resolution of time course in
-> milliseconds after interpolation. If set to 0, time course will be
-> interpolated to the minimum (1000s) that is necessary to match time
-> course resolution with AVG resolution
+> 'tc\_interpolate': resulting resolution of time course in milliseconds
+> after interpolation. If set to 0, time course will be interpolated to
+> the minimum (1000s) that is necessary to match time course resolution
+> with AVG resolution
 >
-> \'datatrans\': type of transformation that should be applied to time
-> course data before event-related averaging (default: 'raw', 'z',
-> 'psc'). NOTE: Currently, only use of raw data (default) makes sense
+> 'datatrans': type of transformation that should be applied to time
+> course data before event-related averaging (default: â€˜rawâ€™, â€˜zâ€™,
+> â€˜pscâ€™). NOTE: Currently, only use of raw data (default) makes sense
 >
-> \'avg_BaseDirectory_replacement\': for replacing Base Directory
-> specified in AVG, cell array like {'*oldBaseDir*' '*newBaseDir*'}
+> 'avg\_BaseDirectory\_replacement': for replacing Base Directory
+> specified in AVG, cell array like {â€˜*oldBaseDir*â€™ â€˜*newBaseDir*â€™}
 
 Output: era is a structure containing all event-related average data
 
@@ -717,14 +712,14 @@ RA: response amplitudes for each VOI and condition, for each trial and
 averaged across trials
 
 > raw: raw time courses during the period of interest specified as
-> settings.ra_bins_sec for each VOI and condition
+> settings.ra\_bins\_sec for each VOI and condition
 >
 > psc: single-trial time courses during the period of interest specified
-> as settings.ra_bins_sec in percent signal change relative to baseline
-> specified in AVG
+> as settings.ra\_bins\_sec in percent signal change relative to
+> baseline specified in AVG
 >
-> peri_run: time courses during the period of interest specified as
-> settings.ra_bins_sec in percent signal change relative to baseline
+> peri\_run: time courses during the period of interest specified as
+> settings.ra\_bins\_sec in percent signal change relative to baseline
 > specified in AVG averaged across trials for each run/VTC separately;
 > VOI x run/VTC x condition structure
 >
@@ -733,113 +728,106 @@ averaged across trials
 >
 > se: standard errors of mean
 >
-> n_trials: number of trials per condition; VOI x condition matrix
+> n\_trials: number of trials per condition; VOI x condition matrix
 >
 > params: settings of varargin
 >
 > timeaxis: timeaxis after interpolation
 
 NOTE: Program has not been tested yet with AVG resolution of data points
-in 'Volumes'
+in â€˜Volumesâ€™
 
-8.  Surface reconstruction
+1.  Surface reconstruction
     ======================
 
-9.  Volume Maps (VMPs) and Surface Maps (SMPs)
+2.  Volume Maps (VMPs) and Surface Maps (SMPs)
     ==========================================
 
     1.  Create VMPs
         -----------
 
 -   Open BVQX Open high-resolution anatomical scan Analysis Overlay
-    General Linear Model... Load .GLM... select GLM
+    General Linear Modelâ€¦ Load .GLMâ€¦ select GLM
 
--   Set contrasts by clicking on predictor numbers Click 'OK'
+-   Set contrasts by clicking on predictor numbers Click â€˜OKâ€™
 
-![](media/image12.png){width="4.052515310586177in" height="2.9375in"}
+<img src="media/image12.png" style="width:4.05252in;height:2.9375in" />
 
--   Analysis Overlay Volume Maps ... rename map, set options: Statistics
-    Use FDR ...\
+-   Analysis Overlay Volume Maps â€¦ rename map, set options: Statistics
+    Use FDR â€¦  
     Save .VMP
 
--   In order to overlay different maps together, click Add .VPM...
-    select VMP you want to add Advanced: Multiple selections
+-   In order to overlay different maps together, click Add .VPMâ€¦ select
+    VMP you want to add Advanced: Multiple selections
 
 -   Always check if you use FDR (Statistics tab)
 
-![](media/image16.png){width="4.1719192913385825in" height="2.59375in"}
+<img src="media/image16.png" style="width:4.17192in;height:2.59375in" />
 
 Create SMPs
 -----------
 
 -   Open BVQX Open high-resolution anatomical scan Analysis Overlay
-    Volume Maps... select VMP that you want to convert into a surface
-    map (SMP)
+    Volume Mapsâ€¦ select VMP that you want to convert into a surface map
+    (SMP)
 
--   Meshes Load Mesh ... select surface reconstructed in step 8
+-   Meshes Load Mesh â€¦ select surface reconstructed in step 8
 
--   Meshes Surface Maps... Create .SMP set options: Statistics Use FDR
+-   Meshes Surface Mapsâ€¦ Create .SMP set options: Statistics Use FDR
     (for each part of the map separately), Advanced Multiple selections
     Save .SMP
 
-![](media/image17.png){width="6.080710848643919in"
-height="4.25844706911636in"}
+<img src="media/image17.png" style="width:6.08071in;height:4.25845in" />
 
 Create probability maps
 -----------------------
 
 -   Open BVQX Open anatomical image that was used to create VOIs
-    Analysis Region-of-Interest Analysis Load... select VOI file with
-    VOIs
+    Analysis Region-of-Interest Analysis Loadâ€¦ select VOI file with VOIs
 
 -   If necessary, rename VOIs in such a way that the prefix defines
     subject/session
 
--   VOI Functions Probability maps: Create... Select VOI(s) Map
+-   VOI Functions Probability maps: Createâ€¦ Select VOI(s) Map
     resolution: 1x1x1 click GO
 
-![](media/image18.png){width="6.5in" height="5.910416666666666in"}
+<img src="media/image18.png" style="width:6.5in;height:5.91042in" />
 
 -   To change VMP orientation from radiological/neurological to
     neurological/radiological view: Analysis Region-of-Interest Analysis
-    Options... VOI Functions Flip left/right: click Flip X Axis (flips
-    orientation of VOIs) Probability maps: Create... Select VOI(s) Map
+    Optionsâ€¦ VOI Functions Flip left/right: click Flip X Axis (flips
+    orientation of VOIs) Probability maps: Createâ€¦ Select VOI(s) Map
     resolution: 1x1x1 click GO
 
-![](media/image19.png){width="3.4166666666666665in"
-height="1.9302701224846894in"}
+<img src="media/image19.png" style="width:3.41667in;height:1.93027in" />
 
--   To edit map: Analysis Overlay volume maps...
+-   To edit map: Analysis Overlay volume mapsâ€¦
 
-![](media/image20.png){width="3.9479166666666665in"
-height="2.4380129046369206in"}
+<img src="media/image20.png" style="width:3.94792in;height:2.43801in" />
 
 Display VOIs as Surface Map
 ---------------------------
 
 -   Open BVQX Open high-resolution anatomical scan Analysis
-    Region-of-Interest Analysis Load... select VOI file with VOIs
-    Options... Access Options: Subj-VOI naming convention
+    Region-of-Interest Analysis Loadâ€¦ select VOI file with VOIs Optionsâ€¦
+    Access Options: Subj-VOI naming convention
 
-![](media/image21.png){width="7.251235783027122in"
-height="3.7604166666666665in"}
+<img src="media/image21.png" style="width:7.25124in;height:3.76042in" />
 
--   VOI Functions Probability maps: Create... Select VOIs you want to
+-   VOI Functions Probability maps: Createâ€¦ Select VOIs you want to
     display Map resolution: 1x1x1 click GO
 
--   Analysis Overlay Volume Maps... each VOI is now shown as a single
-    map
+-   Analysis Overlay Volume Mapsâ€¦ each VOI is now shown as a single map
 
-![](media/image22.png){width="2.004514435695538in" height="3.15625in"}
-![](media/image23.png){width="3.1328805774278217in"
-height="3.1548272090988627in"}
+<img src="media/image22.png" style="width:2.00451in;height:3.15625in" />
+<img src="media/image23.png" style="width:3.13288in;height:3.15483in" />
 
--   set all options like using normal VMPs Save .VMP...
+-   set all options like using normal VMPs Save .VMPâ€¦
 
 -   you can now also create an SMP based on this VMP displaying all VOIs
     on the surface reconstruction (see 9.2.)
 
-![](media/image24.png){width="6.5in" height="2.7319444444444443in"}
+<img src="media/image24.png" style="width:6.5in;height:2.73194in" />
 
 Display VMP on any other anatomical image
 -----------------------------------------
@@ -850,18 +838,16 @@ Display VMP on any other anatomical image
     Coregistration: Show transformed Spatial Transf Load .TRF: select
     TRF that transforms one anatomical image into the other
 
--   Analysis Overlay Volume Maps... Load VMP: select VMP that you want
-    to display
+-   Analysis Overlay Volume Mapsâ€¦ Load VMP: select VMP that you want to
+    display
 
 -   3D Volume Tools: Spatial Transf Transform .VMP Select correct
     Transformation direction (depends on direction of loaded TRF) check
-    target folder and change resulting VMP's file name click GO
+    target folder and change resulting VMPâ€™s file name click GO
 
-![](media/image25.png){width="6.237064741907262in"
-height="5.666666666666667in"}
+<img src="media/image25.png" style="width:6.23706in;height:5.66667in" />
 
-![](media/image26.png){width="2.7083333333333335in"
-height="2.936330927384077in"}
+<img src="media/image26.png" style="width:2.70833in;height:2.93633in" />
 
 Create montage image
 --------------------
@@ -870,140 +856,130 @@ Create montage image
     map that you want to display in the montage image
 
 -   Visualization Create montage images find your configurations Create
-    montage...
+    montageâ€¦
 
-![](media/image27.png){width="6.5in" height="4.878472222222222in"}
+<img src="media/image27.png" style="width:6.5in;height:4.87847in" />
 
-![](media/image28.jpeg){width="3.9290409011373577in"
-height="1.9166666666666667in"}
+<img src="media/image28.jpeg" style="width:3.92904in;height:1.91667in" />
 
-10. Extract GLM data
+1.  Extract GLM data
     ================
 
     1.  Extract beta values
         -------------------
 
 -   Open BVQX Open high-resolution anatomical scan Analysis
-    Region-of-Interest Analysis Load... select VOI file with VOIs
-    Options... Access Options:
+    Region-of-Interest Analysis Loadâ€¦ select VOI file with VOIs Optionsâ€¦
+    Access Options:
 
     -   Subj-VOI naming convention
 
-    -   Design matrix file: Browse... select MDM file
+    -   Design matrix file: Browseâ€¦ select MDM file
 
--   VOI GLM: check "Beta weights" and "Beta statistics" to extract beta
+-   VOI GLM: check â€œBeta weightsâ€ and â€œBeta statisticsâ€ to extract beta
     values, standard errors, t values, and p values for all predictors
-    File Output... Save VGD file
+    File Outputâ€¦ Save VGD file
 
-![](media/image29.png){width="3.9639523184601924in"
-height="2.247086614173228in"}
+<img src="media/image29.png" style="width:3.96395in;height:2.24709in" />
 
 Extract data, model, and residuals
 ----------------------------------
 
 -   Open BVQX Open high-resolution anatomical scan Analysis
-    Region-of-Interest Analysis Load... select VOI file with VOIs
-    Options... Access Options:
+    Region-of-Interest Analysis Loadâ€¦ select VOI file with VOIs Optionsâ€¦
+    Access Options:
 
     -   Subj-VOI naming convention
 
-    -   Design matrix file: Browse... select MDM file
+    -   Design matrix file: Browseâ€¦ select MDM file
 
 -   VOI GLM: select VOI from VOI list click VOI GLM
 
-![](media/image30.png){width="5.104166666666667in"
-height="2.886908355205599in"}
+<img src="media/image30.png" style="width:5.10417in;height:2.88691in" />
 
 -   ROI GLM Specifications: General click Fit GLM
 
-![](media/image31.png){width="3.8645833333333335in"
-height="3.5009569116360453in"}
+<img src="media/image31.png" style="width:3.86458in;height:3.50096in" />
 
--   Click on GLM -- Data, Model and Residuals Plot Options: Save Data...
+-   Click on GLM â€“ Data, Model and Residuals Plot Options: Save Dataâ€¦
 
-![](media/image32.png){width="3.2240693350831147in"
-height="1.861761811023622in"}
+<img src="media/image32.png" style="width:3.22407in;height:1.86176in" />
 
-![](media/image33.png){width="3.5833333333333335in"
-height="2.520277777777778in"}
+<img src="media/image33.png" style="width:3.58333in;height:2.52028in" />
 
-![](media/image34.png){width="2.86288167104112in"
-height="4.135416666666667in"}
+<img src="media/image34.png" style="width:2.86288in;height:4.13542in" />
 
-11. Plots (to be revised)
+1.  Plots (to be revised)
     =====================
 
     1.  Plot time courses and response amplitudes for single areas using data extracted from BVQX
         -----------------------------------------------------------------------------------------
 
--   Open MATLAB open ne_era_settings.m and set options
+-   Open MATLAB open ne\_era\_settings.m and set options
 
 -   run function
 
-> ne_plot_era_onefile_avg(fname,era_settings_id,avg_path,varargin)
+> ne\_plot\_era\_onefile\_avg(fname,era\_settings\_id,avg\_path,varargin)
 >
 > fname specifies the path/name of the .dat file (see step 7)
 >
-> era_settings_id refers to the case used in ne_era_settings.m that
+> era\_settings\_id refers to the case used in ne\_era\_settings.m that
 > contains settings specific for a particular dataset
 >
-> avg_path specifies the path/name of the AVG file created in step 5/6
+> avg\_path specifies the path/name of the AVG file created in step 5/6
 > (a few plotting settings will be extracted from this AVG file)
 >
 > varargin: variable inputs
 >
-> \'plot_graphics\' determines which kind of plot(s) you want to plot,
-> \'tc\' to plot time courses, \'bars\' to make barplots of response
+> 'plot\_graphics' determines which kind of plot(s) you want to plot,
+> 'tc' to plot time courses, 'bars' to make barplots of response
 > amplitudes averaged across the data points specified in
-> ne_era_settings, \'both\' to plot both plots
+> ne\_era\_settings, 'both' to plot both plots
 >
-> \'save_figure\' determines the format of the saved figure, \'.png\',
-> \'.pdf\', \'.ai\', or \'.eps\', if left empty, figure will not be
-> saved
+> 'save\_figure' determines the format of the saved figure, '.png',
+> '.pdf', '.ai', or '.eps', if left empty, figure will not be saved
 >
 > Example:
 >
-> ne_plot_era_onefile_avg(\'D:\\MRI\\Curius\\combined\\microstim_20140122-20140226_5\_3\\CU_pulv_r.dat\',\'Curius_microstim_20131129-now\',...
+> ne\_plot\_era\_onefile\_avg('D:\\MRI\\Curius\\combined\\microstim\_20140122-20140226\_5\_3\\CU\_pulv\_r.dat','Curius\_microstim\_20131129-now',â€¦
 >
-> \'D:\\MRI\\Curius\\combined\\microstim_20140122-20140226_5\_3\\combined_spkern_3-3-3_ne_prt2avg_fixation_memory_microstim.avg\',...
+> 'D:\\MRI\\Curius\\combined\\microstim\_20140122-20140226\_5\_3\\combined\_spkern\_3-3-3\_ne\_prt2avg\_fixation\_memory\_microstim.avg',â€¦
 >
-> \'plot_graphics\', \'both\',...
+> 'plot\_graphics', 'both',â€¦
 >
-> \'save_figure\', \'.ai\')
+> 'save\_figure', '.ai')
 
-![](media/image35.png){width="3.236114391951006in"
-height="2.4270833333333335in"}![](media/image36.png){width="3.232638888888889in"
-height="2.4244772528433947in"}
+<img src="media/image35.png" style="width:3.23611in;height:2.42708in" /><img src="media/image36.png" style="width:3.23264in;height:2.42448in" />
 
 -   if you want to plot the difference(s) between certain conditions,
-    use the settings.plot_diff option in ne_era_settings which is a cell
-    array containing the pairs of differences (if left empty, the
+    use the settings.plot\_diff option in ne\_era\_settings which is a
+    cell array containing the pairs of differences (if left empty, the
     function will plot normal time courses of all conditions), e.g.
-    settings.plot_diff = \[{2 1}; {4 3}; {6 5}\] will calculate and plot
-    the following differences: condition 2 -- condition 1, condition 4
-    -- condition 3, condition 6 -- condition 5
+    settings.plot\_diff = \[{2 1}; {4 3}; {6 5}\] will calculate and
+    plot the following differences: condition 2 â€“ condition 1, condition
+    4 â€“ condition 3, condition 6 â€“ condition 5
 
--   barplots will not be affected by settings.plot_diff
+-   barplots will not be affected by settings.plot\_diff
 
--   always plot difference curves separately (\'plot_graphics\',\'tc\')
+-   always plot difference curves separately ('plot\_graphics','tc')
 
 -   if you want to plot asterisks where the difference between two
-    conditions is statistically significant (p \<= 0.05), set
-    settings.plot_asterisk to 1 in ne_era_settings
+    conditions is statistically significant (p &lt;= 0.05), set
+    settings.plot\_asterisk to 1 in ne\_era\_settings
 
 -   set period of interest for which you want to plot asterisks in
-    settings.plot_asterisk_period in ne_era_settings
+    settings.plot\_asterisk\_period in ne\_era\_settings
 
 -   Example:
 
-> ne_plot_era_onefile_avg(\'D:\\MRI\\Curius\\combined\\microstim_20140122-20140226_5\_3\\CU_FEF_r.dat\',...\
-> \'Curius_microstim_20131129-now\',...
+> ne\_plot\_era\_onefile\_avg('D:\\MRI\\Curius\\combined\\microstim\_20140122-20140226\_5\_3\\CU\_FEF\_r.dat',â€¦  
+> 'Curius\_microstim\_20131129-now',â€¦
 >
-> \'D:\\MRI\\Curius\\combined\\microstim_20140122-20140226_5\_3\\combined_spkern_3-3-3_ne_prt2avg_fixation_memory_microstim.avg\',...\
-> \'plot_graphics\', \'tc\',...\
-> \'save_figure\', \'.png\')
+> 'D:\\MRI\\Curius\\combined\\microstim\_20140122-20140226\_5\_3\\combined\_spkern\_3-3-3\_ne\_prt2avg\_fixation\_memory\_microstim.avg',â€¦  
+> 'plot\_graphics', 'tc',â€¦  
+> 'save\_figure', '.png')
 
-![](media/image37.png){width="4.28125in" height="3.2109383202099737in"}
+<img src="media/image37.png" style="width:4.28125in;height:3.21094in" />
 
 Plot time courses and response amplitudes for single ROIs using NeuroElf (incomplete description)
 -------------------------------------------------------------------------------------------------
@@ -1011,190 +987,185 @@ Plot time courses and response amplitudes for single ROIs using NeuroElf (incomp
 -   Open MATLAB run function
 
 > \[era, anova, settings, compare\] =
-> ne_plot_era(voipath,avgpath,mdmpath,era_settings_id,save_figure,varargin)
+> ne\_plot\_era(voipath,avgpath,mdmpath,era\_settings\_id,save\_figure,varargin)
 
 Summary plot with response amplitudes for all ROIs **(TO BE REVISED!)**
 -----------------------------------------------------------------------
 
--   Open MATLAB open ne_roi_summary_settings.m and set options
+-   Open MATLAB open ne\_roi\_summary\_settings.m and set options
 
 -   Run function
 
-> ne_plot_roi_summary(path, avg_path, hem, format)
+> ne\_plot\_roi\_summary(path, avg\_path, hem, format)
 >
 > path determines the directory where all time course data (.dat files)
 > are stored
 >
-> avg_path specifies the path/name of the AVG file created in step 5/6
+> avg\_path specifies the path/name of the AVG file created in step 5/6
 > (a few plotting settings will be extracted from this AVG file)
 >
-> hem specifies the hemisphere you want to look at, \'r\' = right
-> hemisphere, \'l\' = left hemisphere. Information is taken from .dat
-> files\' names: \'\_r\' in file name indicates right hemisphere,
-> \'\_l\' in file name indicates left hemisphere (see step 7)
+> hem specifies the hemisphere you want to look at, 'r' = right
+> hemisphere, 'l' = left hemisphere. Information is taken from .dat
+> files' names: '\_r' in file name indicates right hemisphere, '\_l' in
+> file name indicates left hemisphere (see step 7)
 >
 > format specifies the data format in which you want to save the figure,
-> use \'.pdf\', \'.png\', \'.ai\', or \'.eps\'.
+> use '.pdf', '.png', '.ai', or '.eps'.
 >
 > Example:
 >
-> ne_plot_roi_summary(\'D:\\MRI\\Curius\\combined\\microstim_20140122-20140226_5\_3\',
-> \...\
-> \'D:\\MRI\\Curius\\combined\\microstim_20140122-20140226_5\_3\\combined_spkern_3-3-3_ne_prt2avg_fixation_memory_microstim.avg\',
-> \...\
-> \'r\', \...\
-> \'.pdf\')
+> ne\_plot\_roi\_summary('D:\\MRI\\Curius\\combined\\microstim\_20140122-20140226\_5\_3',
+> ...  
+> 'D:\\MRI\\Curius\\combined\\microstim\_20140122-20140226\_5\_3\\combined\_spkern\_3-3-3\_ne\_prt2avg\_fixation\_memory\_microstim.avg',
+> ...  
+> 'r', ...  
+> '.pdf')
 
-![](media/image38.png){width="3.21in"
-height="2.41in"}![](media/image39.png){width="3.21in" height="2.41in"}
+<img src="media/image38.png" style="width:3.21in;height:2.41in" /><img src="media/image39.png" style="width:3.21in;height:2.41in" />
 
-settings.plot_continous = 1 settings.plot_continous = 0
+settings.plot\_continous = 1 settings.plot\_continous = 0
 
 -   if you want to plot the difference(s) between certain conditions,
-    use the settings.plot_diff option in ne_roi_summary_settings which
-    is a cell array containing the pairs of differences (if left empty,
-    the function will plot normal time courses of all conditions) (see
-    8.1.)
+    use the settings.plot\_diff option in ne\_roi\_summary\_settings
+    which is a cell array containing the pairs of differences (if left
+    empty, the function will plot normal time courses of all conditions)
+    (see 8.1.)
 
-![](media/image40.png){width="3.18in"
-height="2.39in"}![](media/image41.png){width="3.21in" height="2.41in"}
+<img src="media/image40.png" style="width:3.18in;height:2.39in" /><img src="media/image41.png" style="width:3.21in;height:2.41in" />
 
-settings.plot_continous = 1 settings.plot_continous = 0
+settings.plot\_continous = 1 settings.plot\_continous = 0
 
 Plot GLM beta values
 --------------------
 
--   Open MATLAB open ne_betastat_settings.m and set options
+-   Open MATLAB open ne\_betastat\_settings.m and set options
 
 -   Run function
 
-ne_plot_betastat(fname, avg_path, format)
+ne\_plot\_betastat(fname, avg\_path, format)
 
 > fname is a character string specifying the VGD file that contains the
 > beta values and statistics.
 >
-> avg_path is a character string that specifies the AVG file containing
+> avg\_path is a character string that specifies the AVG file containing
 > relevant conditions and color coding.
 >
 > format is a character string specifying the format in which you want
-> to save the plot. Current options are \'.png\', \'.ai\', \'.pdf\',
-> \'.eps\'. If left empty, the plot will not be saved.
+> to save the plot. Current options are '.png', '.ai', '.pdf', '.eps'.
+> If left empty, the plot will not be saved.
 >
 > Example:
 >
 > \[betas, stderr, tvalue, pvalue\] =
-> ne_plot_betastat(\'D:\\MRI\\Curius\\combined\\microstim_20140409-20140417_5\_3_100uA\\microstim_20140409-20140417_5\_3_100uA.vgd\',
-> \...
+> ne\_plot\_betastat('D:\\MRI\\Curius\\combined\\microstim\_20140409-20140417\_5\_3\_100uA\\microstim\_20140409-20140417\_5\_3\_100uA.vgd',
+> ...
 >
-> \'D:\\MRI\\Curius\\combined\\microstim_20140409-20140417_5\_3_100uA\\combined_spkern_3-3-3_ne_prt2avg_fixation_memory_microstim.avg\',
-> \...
+> 'D:\\MRI\\Curius\\combined\\microstim\_20140409-20140417\_5\_3\_100uA\\combined\_spkern\_3-3-3\_ne\_prt2avg\_fixation\_memory\_microstim.avg',
+> ...
 >
-> \'.png\');
+> '.png');
 
 -   Output: NrOfPredictors X NrOfVOIs matrices with beta values,
     standard errors, t values, and p values, respectively
 
-![](media/image42.png){width="4.347222222222222in"
-height="3.2604166666666665in"}
+<img src="media/image42.png" style="width:4.34722in;height:3.26042in" />
 
 Reconstruction of T2-weighted images
 ====================================
 
 -   Open BVQX New Project in Create Project window select Project type
-    Anatomical 3D data set (VMR), then Select First Source File..., then
+    Anatomical 3D data set (VMR), then Select First Source Fileâ€¦, then
     type in correct Number of slices (equal to number dicom files
     belonging to that image) Click GO
 
-![](media/image43.png){width="2.964931102362205in" height="3.78125in"}
+<img src="media/image43.png" style="width:2.96493in;height:3.78125in" />
 
 -   Contrast And Brightness window: adjust Contrast and Brightness as
     you want, Options: disable Save 16 bit file (V16) (will not be used)
-    Click OK Save VMR as *FirstTwoLettersOfMonkey_Session*.vmr
+    Click OK Save VMR as *FirstTwoLettersOfMonkey\_Session*.vmr
 
-![](media/image44.png){width="3.4269805336832895in" height="3.25in"}
+<img src="media/image44.png" style="width:3.42698in;height:3.25in" />
 
 -   Iso-voxel data: yes Target voxel size: 0.25 mm X 0.25 mm X 0.25 mm
-    disable "Apply same transformation" (V16 data set) click "OK" Save
-    file: F*irstTwoLettersOfMonkey_Session*\_ISO.vmr (e.g.
-    CU_20131122_ISO.vmr)
+    disable â€œApply same transformationâ€ (V16 data set) click â€œOKâ€ Save
+    file: F*irstTwoLettersOfMonkey\_Session*\_ISO.vmr (e.g.
+    CU\_20131122\_ISO.vmr)
 
-![](media/image45.png){width="2.84375in" height="3.1856211723534558in"}
+<img src="media/image45.png" style="width:2.84375in;height:3.18562in" />
 
 -   Transform to standard sagittal orientation: yes save file:
-    *FirstTwoLettersOfMonkey_Session*\_ISO_SAG.vmr (e.g.
-    CU_20131122_ISO_SAG.vmr)
+    *FirstTwoLettersOfMonkey\_Session*\_ISO\_SAG.vmr (e.g.
+    CU\_20131122\_ISO\_SAG.vmr)
 
--   3D Volume Tools Full Dialog Spatial Transf To Sag... continue: yes
-    X: +90 save file (overwrite previously saved file):
-    *FirstTwoLettersOfMonkey_Session*\_ISO_SAG.vmr (e.g.
-    CU_20131122_ISO_SAG.vmr)
+-   3D Volume Tools Full Dialog Spatial Transf To Sagâ€¦ continue: yes X:
+    +90 save file (overwrite previously saved file):
+    *FirstTwoLettersOfMonkey\_Session*\_ISO\_SAG.vmr (e.g.
+    CU\_20131122\_ISO\_SAG.vmr)
 
-> ![](media/image46.png){width="4.25in" height="5.207204724409449in"}
+> <img src="media/image46.png" style="width:4.25in;height:5.2072in" />
 
 Reconstruction of T1-weighted whole-brain images
 ================================================
 
 -   Open BVQX New Project in Create Project window select Project type
-    Anatomical 3D data set (VMR), then Select First Source File..., then
+    Anatomical 3D data set (VMR), then Select First Source Fileâ€¦, then
     type in correct Number of slices (equal to number dicom files
     belonging to that image) Click GO
 
-![](media/image47.png){width="2.9791666666666665in"
-height="3.841557305336833in"}
+<img src="media/image47.png" style="width:2.97917in;height:3.84156in" />
 
 -   Contrast And Brightness window: adjust Contrast and Brightness as
     you want, Options: disable Save 16 bit file (V16) (will not be used)
-    Click OK Save VMR as *FirstTwoLettersOfMonkey_Session*.vmr
+    Click OK Save VMR as *FirstTwoLettersOfMonkey\_Session*.vmr
 
-![](media/image48.png){width="3.59375in" height="3.392701224846894in"}
+<img src="media/image48.png" style="width:3.59375in;height:3.3927in" />
 
 -   Iso-voxel data: no (Source voxel size already 0.5 mm X 0.5 mm X
     0.5 mm)
 
 -   Transform to standard sagittal orientation: yes save file:
-    *FirstTwoLettersOfMonkey_Session*\_ SAG.vmr (e.g.
-    CU_20131122_ISO_SAG.vmr)
+    *FirstTwoLettersOfMonkey\_Session*\_ SAG.vmr (e.g.
+    CU\_20131122\_ISO\_SAG.vmr)
 
--   3D Volume Tools Full Dialog Spatial Transf To Sag... continue: yes
-    X: +90 save file (overwrite previously saved file):
-    *FirstTwoLettersOfMonkey_Session*\_SAG.vmr (e.g.
-    CU_20131122_SAG.vmr)
+-   3D Volume Tools Full Dialog Spatial Transf To Sagâ€¦ continue: yes X:
+    +90 save file (overwrite previously saved file):
+    *FirstTwoLettersOfMonkey\_Session*\_SAG.vmr (e.g.
+    CU\_20131122\_SAG.vmr)
 
-![](media/image49.png){width="4.34375in" height="5.796903980752406in"}
+<img src="media/image49.png" style="width:4.34375in;height:5.7969in" />
 
 Reconstruction of electrode position (microstimulation)
 =======================================================
 
 -   Open BVQX open T2-weighted image of electrode (chamber angle), e.g.
-    *FirstTwoLettersOfMonkey_Session*\_ISO_SAG.vmr
+    *FirstTwoLettersOfMonkey\_Session*\_ISO\_SAG.vmr
 
 -   3D Volume Tools Full Dialog Coregistration VMR-VMR Coregistration:
-    Select VMR...\
+    Select VMRâ€¦  
     choose previously created high-resolution T2-weighted chamber angle
     image (e.g.
-    *FirstTwoLettersOfMonkey_SeparateSession*\_chamber_alignment_T2_corrForTAL.vmr)
+    *FirstTwoLettersOfMonkey\_SeparateSession*\_chamber\_alignment\_T2\_corrForTAL.vmr)
 
--   3D Volume Tools Full Dialog Spatial Transf click "Show secondary
-    VMR"
+-   3D Volume Tools Full Dialog Spatial Transf click â€œShow secondary
+    VMRâ€
 
--   3D Volume Tools Full Dialog Coregistration click "Show transformed"
+-   3D Volume Tools Full Dialog Coregistration click â€œShow transformedâ€
 
 -   Align images manually: Coregistration Translation and Rotation (x,
-    y, z)\
+    y, z)  
     Note: It may be easier if you load the TRF (3D Volume Tools Spatial
-    Transf Load .TRF...) obtained from the same coregistration procedure
+    Transf Load .TRFâ€¦) obtained from the same coregistration procedure
     of a previous session and starting coregistration of the current
     session from there
 
--   3D Volume Tools Spatial Transf Save .TRF...(e.g.
-    *FirstTwoLettersOfMonkey_Session*\_ ISO_SAG_TO\_
-    *FirstTwoLettersOfMonkey_SeparateSession*\_chamber_alignment_T2_corrForTAL.trf)
+-   3D Volume Tools Spatial Transf Save .TRFâ€¦(e.g.
+    *FirstTwoLettersOfMonkey\_Session*\_ ISO\_SAG\_TO\_
+    *FirstTwoLettersOfMonkey\_SeparateSession*\_chamber\_alignment\_T2\_corrForTAL.trf)
 
--   3D Volume Tools Spatial Transf Transform .VMR... save VMR (e.g.
-    *FirstTwoLettersOfMonkey_Session*\_chamber_alignment_corrForTAL.vmr)
+-   3D Volume Tools Spatial Transf Transform .VMRâ€¦ save VMR (e.g.
+    *FirstTwoLettersOfMonkey\_Session*\_chamber\_alignment\_corrForTAL.vmr)
 
-![](media/image50.png){width="5.333333333333333in"
-height="4.290028433945757in"}
+<img src="media/image50.png" style="width:5.33333in;height:4.29003in" />
 
 -   Create spherical VOI around Talairach coordinate (see section 15)
 
@@ -1203,22 +1174,22 @@ Create spherical VOI around Talairach coordinate
 
 -   Open BVQX open VMR Change VMR Properties (header information) to
     1x1x1 voxel resolution and TAL (mm) space save VMR (e.g.
-    *FirstTwoLettersOfMonkey_Session*\_chamber_alignment_corrForTAL_1mmTAL.vmr)
+    *FirstTwoLettersOfMonkey\_Session*\_chamber\_alignment\_corrForTAL\_1mmTAL.vmr)
 
 -   Open VMR (in TAL) 3D Volume Tools: Segmentation Draw with mouse:
     Enable, select 2D or 3D and size draw VOI (Ctrl + left click)
     Options Define VOI
 
-![](media/image51.png){width="6.5in" height="5.21875in"}
+<img src="media/image51.png" style="width:6.5in;height:5.21875in" />
 
--   Show VOI open Plugin Talairach Coordinate to Spherical VOI... look
-    up TAL coordinates of your VOI in 3D Volume Tools: 3D Coords enter
-    TAL coordinates in Talairach Coordinate in the Dialog window "Create
-    a Spherical VOI" set Radius (note that a radius of 1mm actually
-    means radius of 1 voxel because header was changed) name VOI and VOI
-    file name Start
+-   Show VOI open Plugin Talairach Coordinate to Spherical VOIâ€¦ look up
+    TAL coordinates of your VOI in 3D Volume Tools: 3D Coords enter TAL
+    coordinates in Talairach Coordinate in the Dialog window â€œCreate a
+    Spherical VOIâ€ set Radius (note that a radius of 1mm actually means
+    radius of 1 voxel because header was changed) name VOI and VOI file
+    name Start
 
-![](media/image52.png){width="6.5in" height="5.432638888888889in"}
+<img src="media/image52.png" style="width:6.5in;height:5.43264in" />
 
 -   NOTE: You need to make sure that the resulting Talairach coordinates
     of your VOI lie within the range of possible numbers that the Plugin
